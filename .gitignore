@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Custom ignores
+.idea/
+app/Notes.txt
