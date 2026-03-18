@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,7 +29,7 @@ fun ExpenseHistoryScreen(
     modifier: Modifier = Modifier,
     viewModel: ExpenseHistoryViewModel = hiltViewModel()
 ) {
-    val expenses = remember { viewModel.getAllExpense() }
+    val expenses by viewModel.expenses.collectAsState()
     ExpenseHistoryScreenContent(expenses = expenses, modifier = modifier)
 }
 
